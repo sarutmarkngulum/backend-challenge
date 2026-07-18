@@ -1,0 +1,44 @@
+@base_url = http://localhost:8080
+@access_token = paste_access_token_here
+@user_id = paste_user_id_here
+
+### Register a new user
+POST {{base_url}}/api/v1/users/register
+Content-Type: application/json
+
+{
+  "name": "Sarut Markngulaum",
+  "email": "sarutmarkngulaum@example.com",
+  "password": "mysecretpassword"
+}
+
+### Login and copy data.access_token from the response
+POST {{base_url}}/api/v1/users/login
+Content-Type: application/json
+
+{
+  "email": "sarutmarkngulaum@example.com",
+  "password": "mysecretpassword"
+}
+
+### List users
+GET {{base_url}}/api/v1/users
+Authorization: Bearer {{access_token}}
+
+### Get user by ID
+GET {{base_url}}/api/v1/users/{{user_id}}
+Authorization: Bearer {{access_token}}
+
+### Update user name and/or email
+PATCH {{base_url}}/api/v1/users/{{user_id}}
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "name": "sarutmarkngulaum Updated",
+  "email": "sarutmarkngulaum.updated@example.com"
+}
+
+### Delete user
+DELETE {{base_url}}/api/v1/users/{{user_id}}
+Authorization: Bearer {{access_token}}

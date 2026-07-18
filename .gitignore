@@ -1,0 +1,33 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Go build artifacts
+bin/
+dist/
+build/
+*.exe
+*.test
+*.out
+*.prof
+coverage.out
+
+# Local binaries
+/api
+/main
+/user_management_api/api
+/user_management_api/main
+
+# Logs
+*.log
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
